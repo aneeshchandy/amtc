@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Austin Mar Thoma Church</title>
+
+  <!-- Simple Google font for a similar look -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --nav-height:72px;
+      --brand:#ffffff;
+      --accent:#8eafd3;
+      --dark-blue:#2b3b50;
+      --mid-blue:#6da0cf;
+      --light-blue:#d7e7f3;
+      --muted:#8a8a8a;
+      --content-max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:#1c2b33;
+      background:radial-gradient(#f6f9fc,#eef4f9);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+    }
+
+    /* Increase spacing for all sections */
+    section{
+      min-height: 50vh;
+      padding-block: 48px;
+    }
+
+    /* Header / nav */
+    .head-color{
+      background: linear-gradient(180deg, rgba(32,52,71,0.95), rgba(32,52,71,0.95));
+    }
+    header{
+      /*background: linear-gradient(180deg, rgba(32,52,71,0.95), rgba(32,52,71,0.95));*/
+      color:var(--brand);
+      position:sticky;
+      top:0;
+      z-index:50;
+    }
+    .nav{
+      max-width:var(--content-max-width);
+      margin:0 auto;
+      display:flex;
+      flex-direction: column; /* stack brand on top, nav below */
+      align-items:flex-start;
+      justify-content:flex-start;
+      gap:8px; /* small spacing between brand and nav */
+      padding:16px 20px;
+    }
+    .brand{
+      font-family: "Merriweather", serif;
+      font-size:28px;
+      font-weight:700;
+      display:inline-flex; /* keep brand inline with dove */
+      align-items:center;
+      gap:8px;
+    }
+    .brand .dove{
+      width:28px;
+      height:28px;
+      opacity:0.95;
+      fill:#fff;
+      flex:0 0 auto;
+    }
+    nav{
+      width: 100%;
+    }
+    nav ul{
+      margin:0;
+      padding:0;
+      list-style:none;
+      display:flex;
+      gap:22px;
+      align-items:center;
+      flex-wrap: wrap; /* allow wrapping on mid-size screens */
+    }
+    nav a{
+      color:rgba(255,255,255,0.95);
+      text-decoration:none;
+      font-weight:600;
+      font-size:14px;
+      letter-spacing:0.6px;
+    }
+    nav a.active{ color:var(--accent) }
+    .menu-toggle{
+      display:none;
+      background: none;
+      border: 1px solid rgba(255,255,255,0.4);
+      color: rgba(255,255,255,0.95);
+      padding:8px 12px;
+      border-radius:6px;
+      font-weight:700;
+      letter-spacing:0.6px;
+      cursor:pointer;
+    }
+
+    /* HERO */
+    .hero{
+      min-height: 80vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background-image: url('https://austinmtc.org/wp-content/uploads/2017/12/banner1.jpg');
+      background-size: cover;
+      background-position: center center;
+      position:relative;
+      color:var(--brand);
+      text-align:center;
+      /* override generic section padding to keep hero centered */
+      padding-block: 0;
+    }
+    /* subtle overlay */
+    .hero::after{
+      content:"";
+      position:absolute;
+      left:0;right:0;top:0;bottom:0;
+      background:linear-gradient(180deg, rgba(10,24,36,0.45), rgba(10,24,36,0.25));
+      mix-blend-mode:multiply;
+    }
+    .hero-inner{
+      position:relative;
+      z-index:2;
+      max-width:900px;
+      padding:48px 20px;
+    }
+    .hero h1{
+      font-family:"Merriweather",serif;
+      font-size:48px;
+      margin:0 0 6px;
+      font-weight:900;
+      letter-spacing:0.6px;
+      text-shadow:0 6px 18px rgba(20,30,40,0.6);
+    }
+    .hero p.lead{
+      margin:0 0 18px;
+      font-size:28px;
+      font-family:"Merriweather", serif;
+      opacity:0.98;
+      font-weight:700;
+      text-shadow:0 4px 14px rgba(10,20,28,0.55);
+    }
+    .hero .cta{
+      display:inline-block;
+      padding:12px 26px;
+      border-radius:4px;
+      background:rgba(190,214,244,0.95);
+      color:#122233;
+      font-weight:700;
+      text-decoration:none;
+      box-shadow:0 6px 14px rgba(20,30,40,0.25);
+    }
+
+    /* Intro / description band */
+    .intro{
+      background:linear-gradient(180deg, rgba(140,170,195,0.95), rgba(140,170,195,0.95));
+      color:#0b2433;
+      padding:24px 20px;
+      font-size:15px;
+      text-align:left;
+      min-height: 30vh;
+      display: flex;
+      align-items: center;
+    }
+    .container{
+      max-width:var(--content-max-width);
+      margin:0 auto;
+      padding:0 20px;
+    }
+
+    /* Contact block */
+    .contact{
+      background:#f4f5f6;
+      padding:26px 20px;
+      border-bottom:1px solid rgba(0,0,0,0.04);
+      /* increase height */
+      min-height: 30vh;
+      display:flex;
+      align-items:center;
+    }
+    .contact .title{
+      font-family:"Merriweather",serif;
+      font-weight:700;
+      font-size:20px;
+      margin-bottom:10px;
+      color:#21384a;
+    }
+    .contact p{ margin:4px 0; color:#243b47; font-weight:600 }
+
+    /* Link bands */
+    .links-row{
+      display:flex;
+      gap:0;
+      flex-wrap:wrap;
+      margin-top:18px;
+      width: 100%; /* ensure full width */
+    }
+    .band{
+      width:100%;
+      display:flex;
+      padding:18px 0;
+      gap:20px;
+      align-items:center;
+      flex-wrap:wrap;
+      min-height: 20vh;
+    }
+    .band-inner{
+      width:100%;
+      max-width: var(--content-max-width);
+      margin: 0 auto;
+      padding: 0 20px; /* match intro container padding */
+      display:flex;
+      flex-wrap:wrap;
+      gap:20px;
+      align-items:flex-start;
+    }
+    .band h3{ width:100%; margin:0 0 8px; font-family:"Merriweather",serif; font-size:20px }
+    .band .col{ min-width:180px; flex:1; }
+    .band a{ display:block; color:inherit; text-decoration:none; margin:6px 0; font-weight:600 }
+
+    /* Restore band color schemes */
+    .band.blue{ background:var(--mid-blue); color:#fff }
+    .band.dark{ background:#1f3650; color:#fff }
+    .band.light{ background:var(--light-blue); color:#0f2b3a }
+
+    /* Band header styling as true section headings */
+    .band-header{ width:100%; }
+    .band-header h2{
+      margin:0 0 8px;
+      font-family:"Merriweather",serif;
+      font-size:22px; /* slightly larger than previous h3 */
+      font-weight:700;
+    }
+
+    /* Footer */
+    footer{
+      padding:28px 20px 46px;
+      text-align:center;
+      color:#fff;
+      background:linear-gradient(180deg, rgba(43,59,84,0.98), rgba(43,59,84,0.98));
+    }
+    .footer-title{
+      font-family:"Merriweather",serif;
+      font-size:20px;
+      margin-bottom:8px;
+    }
+    .socials{
+      margin-top:12px;
+      display:flex;
+      justify-content:center;
+      gap:12px;
+    }
+    .social{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:38px;height:38px;
+      border-radius:50%;
+      background:rgba(255,255,255,0.12);
+      color:white;
+      text-decoration:none;
+    }
+
+    @media (max-width:900px){
+      .hero h1{ font-size:36px }
+      .hero p.lead{ font-size:20px }
+      nav ul{ gap:12px; font-size:13px }
+      .nav{ padding:12px }
+      .menu-toggle{ display:inline-block; }
+      /* scale down min-heights on small screens */
+      section{ min-height: 40vh; padding-block: 36px; }
+      .intro{ min-height: 40vh; }
+      .contact{ min-height: 32vh; }
+      .band{ min-height: 32vh; }
+      nav ul{
+        display: none; /* hidden by default on small screens */
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        padding-top: 8px;
+      }
+      nav ul.open{ display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="head-color">
+    <div class="nav container" role="navigation" aria-label="Main navigation">
+      <div class="brand">
+        Austin Mar Thoma Church
+        <!-- small inline dove (simplified and sized) -->
+        <svg class="dove" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M54 8c0 0-8 6-21 6-11 0-19-4-24 2-3 4-2 10 2 18 0 0 3-7 14-8 11-1 21 5 21 5s-6-7-4-12c2-5 10-9 12-9z" />
+        </svg>
+      </div>
+
+      <button class="menu-toggle" aria-expanded="false" aria-controls="main-menu">MENU</button>
+
+      <nav>
+        <ul id="main-menu">
+          <li><a class="active" href="#">HOME</a></li>
+          <li><a href="#">ABOUT</a></li>
+          <li><a href="#">MINISTRIES</a></li>
+          <li><a href="#">EVENTS</a></li>
+          <li><a href="#">GIVING</a></li>
+          <li><a href="#">CONTACT</a></li>
+          <li><a href="#">LOGIN</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" role="banner" aria-label="Hero">
+    <div class="hero-inner">
+      <p class="lead">You are the light of the world.</p>
+      <h1>Matthew 5:14</h1>
+      <div style="margin-top:18px;">
+        <a class="cta" href="#">READ MORE</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Intro / About band -->
+  <section class="intro">
+    <div class="container">
+      <p style="margin:0; font-size:15.5px; max-width:1100px;">
+        Austin Mar Thoma Church is part of the Mar Thoma Syrian Church of Malabar.
+        The church is Apostolic in origin, Universal in nature, and Evangelical in mission.
+        It is a community of faith committed to the teachings of Jesus Christ and proclaiming
+        the Gospel to the whole world. We worship together in faith and fellowship.
+      </p>
+
+      <p style="margin-top:12px; font-weight:600;">
+        Our parish is part of the Diocese of North America and Europe. We seek to spread the light of Christ in our community and beyond.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:52px;">
+      <div style="flex:2;min-width:260px;">
+        <div class="title">Austin Mar Thoma Church</div>
+      </div>
+
+      <div style="flex:1;min-width:260px; color:#22363f;">
+          <p>2222 Downing Ln<br>Leander, TX- 78641, USA.<br>(512) 902 9033<br><a href="mailto:secretary@austinmtc.org">secretary@austinmtc.org</a></p>
+        <!-- Placeholder space for possible map or quick info -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Link bands -->
+  <div style="margin-top:12px; width:100%;">
+    <div class="links-row">
+      <section class="band blue" aria-label="Church Links" aria-labelledby="band-church-links">
+        <div class="band-inner">
+          <header class="band-header">
+            <h2 id="band-church-links">Church Links</h2>
+          </header>
+          <div class="col">
+            <a href="#">Membership</a>
+          </div>
+          <div class="col">
+            <a href="#">Directions</a>
+          </div>
+          <div class="col">
+            <a href="#">Lectionary</a>
+          </div>
+          <div class="col">
+            <a href="#">Directions</a>
+          </div>
+          <div class="col">
+            <a href="#">Sermons</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="band dark" aria-label="Other Links" aria-labelledby="band-other-links">
+        <div class="band-inner">
+          <header class="band-header">
+            <h2 id="band-other-links">Other Links</h2>
+          </header>
+          <div class="col">
+            <a href="#">Membership</a>
+          </div>
+          <div class="col">
+            <a href="#">Leadership</a>
+          </div>
+          <div class="col">
+            <a href="#">Ministries</a>
+          </div>
+          <div class="col">
+            <a href="#">Gallery</a>
+          </div>
+          <div class="col">
+            <a href="#">Contact Us</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="band light" aria-label="Helpful Links" aria-labelledby="band-helpful-links">
+        <div class="band-inner">
+          <header class="band-header">
+            <h2 id="band-helpful-links">Helpful Links</h2>
+          </header>
+          <div class="col">
+            <a href="#">About Us</a>
+          </div>
+          <div class="col">
+            <a href="#">Events</a>
+          </div>
+          <div class="col">
+            <a href="#">Giving</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-title">Quick Links</div>
+      <div style="opacity:0.95; margin-bottom:8px;">Austin Mar Thoma Church</div>
+
+      <div class="socials" aria-hidden="false">
+        <!-- simple SVG icons -->
+        <a class="social" href="#" title="Facebook" aria-label="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 3h3v4h-2a2 2 0 0 0-2 2v3h4l-1 4h-3v7h-4v-7H8v-4h3v-3a5 5 0 0 1 5-5z" fill="#fff"/>
+          </svg>
+        </a>
+
+        <a class="social" href="#" title="Twitter" aria-label="Twitter">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 5.92c-.6.28-1.24.46-1.92.54a3.3 3.3 0 0 0 1.44-1.84 6.58 6.58 0 0 1-2.09.8 3.28 3.28 0 0 0-5.6 2.99A9.31 9.31 0 0 1 3.16 4.9a3.28 3.28 0 0 0 1.02 4.38 3.25 3.25 0 0 1-1.48-.41v.04a3.28 3.28 0 0 0 2.63 3.22 3.3 3.3 0 0 1-.86.11 3.3 3.3 0 0 1-.62-.06 3.29 3.29 0 0 0 3.07 2.28A6.58 6.58 0 0 1 2 19.54 9.29 9.29 0 0 0 7.29 21c6.03 0 9.34-4.99 9.34-9.33v-.43A6.63 6.63 0 0 0 22 5.92z" fill="#fff"/>
+          </svg>
+        </a>
+
+        <a class="social" href="#" title="Instagram" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 6a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm6-3a1 1 0 1 1 0 2 1 1 0 0 1 0-2z" fill="#fff"/>
+          </svg>
+        </a>
+
+        <a class="social" href="#" title="YouTube" aria-label="YouTube">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M23 7s-1-3-5-3H6C2 4 1 7 1 7S0 9 0 11v2c0 2 1 4 1 4s1 3 5 3h12c4 0 5-3 5-3s1-2 1-4v-2c0-2-1-4-1-4zM9 15V9l6 3-6 3z" fill="#fff"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple mobile menu toggle
+    (function(){
+      const btn = document.querySelector('.menu-toggle');
+      const menu = document.getElementById('main-menu');
+      if (!btn || !menu) return;
+      btn.addEventListener('click', () => {
+        const isOpen = menu.classList.toggle('open');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+    })();
+  </script>
+</body>
+</html>
